@@ -27,23 +27,23 @@ class CalculatorPanel:
         style = ttk.Style(parent)
         style.configure(
             "Calculator.TButton",
-            font=("TkDefaultFont", 13, "bold"),
+            font=("TkDefaultFont", 16, "bold"),
             padding=(8, 12),
         )
         style.configure(
             "CalculatorOperator.TButton",
-            font=("TkDefaultFont", 13, "bold"),
+            font=("TkDefaultFont", 16, "bold"),
             padding=(8, 12),
             foreground="#1d4ed8",
         )
         style.configure(
             "CalculatorUtility.TButton",
-            font=("TkDefaultFont", 11, "bold"),
+            font=("TkDefaultFont", 14, "bold"),
             padding=(8, 12),
         )
         style.configure(
             "CalculatorDisplay.TEntry",
-            font=("TkDefaultFont", 24),
+            font=("TkDefaultFont", 30),
             padding=12,
         )
 

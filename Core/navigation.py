@@ -19,6 +19,7 @@ def add_home_navigation(
     ttk.Button(
         container,
         text="Home",
+        style="AppNavigation.TButton",
         command=lambda: return_to_home(home_window, application_window),
     ).pack(anchor="w", pady=(0, 24))
     application_window.protocol(

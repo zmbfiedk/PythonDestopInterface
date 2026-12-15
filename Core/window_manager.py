@@ -16,13 +16,27 @@ def create_application_window(
     window.geometry("720x480")
     window.minsize(480, 320)
 
+    style = ttk.Style(window)
+    style.configure(
+        "AppNavigation.TButton",
+        font=("TkDefaultFont", 12, "bold"),
+    )
+    style.configure(
+        "AppTitle.TLabel",
+        font=("TkDefaultFont", 24, "bold"),
+    )
+    style.configure(
+        "AppBody.TLabel",
+        font=("TkDefaultFont", 14),
+    )
+
     content = ttk.Frame(window, padding=32)
     content.pack(fill="both", expand=True)
     add_home_navigation(parent, window, content)
     ttk.Label(
         content,
         text=app_name,
-        font=("TkDefaultFont", 20, "bold"),
+        style="AppTitle.TLabel",
     ).pack(anchor="w")
 
     body = ttk.Frame(content)
@@ -31,6 +45,7 @@ def create_application_window(
         ttk.Label(
             body,
             text="This application is not implemented yet.",
+            style="AppBody.TLabel",
         ).pack(anchor="w")
     else:
         content_builder(body)
