@@ -15,5 +15,5 @@ Tkinter supports the planned interface:
 
 ## Running the application
 
-Run `python Main.py` (or `py Main.py` on Windows) to open the resizable desktop home screen. Select a shortcut to open its app window; use Home or close that window to return. App functionality is not implemented yet.
+Run `python Main.py` (or `py Main.py` on Windows) to open the resizable desktop home screen. Select a shortcut to open its app window; use Home or close that window to return. The calculator supports basic arithmetic; the other applications are placeholders.
 

@@ -1,10 +1,15 @@
 import tkinter as tk
 from tkinter import ttk
+from typing import Callable, Optional
 
 from Core.navigation import add_home_navigation
 
 
-def create_application_window(parent: tk.Misc, app_name: str) -> tk.Toplevel:
+def create_application_window(
+    parent: tk.Misc,
+    app_name: str,
+    content_builder: Optional[Callable[[ttk.Frame], None]] = None,
+) -> tk.Toplevel:
     """Create the shared top-level window shell for an application."""
     window = tk.Toplevel(parent)
     window.title(app_name)
@@ -19,8 +24,14 @@ def create_application_window(parent: tk.Misc, app_name: str) -> tk.Toplevel:
         text=app_name,
         font=("TkDefaultFont", 20, "bold"),
     ).pack(anchor="w")
-    ttk.Label(
-        content,
-        text="This application is not implemented yet.",
-    ).pack(anchor="w", pady=(12, 0))
+
+    body = ttk.Frame(content)
+    body.pack(fill="both", expand=True, pady=(16, 0))
+    if content_builder is None:
+        ttk.Label(
+            body,
+            text="This application is not implemented yet.",
+        ).pack(anchor="w")
+    else:
+        content_builder(body)
     return window
