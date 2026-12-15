@@ -11,9 +11,9 @@ Tkinter supports the planned interface:
 - `Text` supports notes, while a calendar view can be composed from standard frame and button widgets.
 - Standard dialogs support file selection and settings interactions.
 
-**Validation:** Tkinter could not be checked in this environment because neither `python` nor the `py` launcher is available on `PATH`. Run the application after installing Python with Tkinter to verify the UI.
+**Validation:** The Tkinter interface has been exercised with runtime smoke tests using the configured Python environment.
 
 ## Running the application
 
-Run `python Main.py` (or `py Main.py` on Windows) to open the resizable desktop home screen. Select a shortcut to open its app window; use Home or close that window to return. The calculator supports basic arithmetic; the other applications are placeholders.
+Run `python Main.py` (or `py Main.py` on Windows) to open the resizable desktop home screen. Select a shortcut to open its app window; use Home or close that window to return. The calculator supports basic arithmetic, Calendar and Clock are interactive, and Notes loads, saves, and deletes notes in `Data/Notes.json`. Settings and File Manager remain placeholders.
 
