@@ -115,8 +115,10 @@ class CalculatorPanel:
             self._backspace()
         elif value == "=":
             self._calculate()
-        else:
+        elif value in self._OPERATORS:
             self._select_operator(self._OPERATORS[value])
+        else:
+            self._show_error()
 
     def _input_digit(self, digit: str) -> None:
         current = self.display.get()
@@ -152,10 +154,12 @@ class CalculatorPanel:
         self.replace_display = False
 
     def _select_operator(self, operator: str) -> None:
-        current = self.display.get()
-        if current == "Error":
+        if operator not in self._OPERATORS.values():
+            self._show_error()
             return
-        value = float(current)
+        value = self._read_current_value()
+        if value is None:
+            return
         if (
             self.pending_operator is not None
             and self.pending_value is not None
@@ -175,13 +179,13 @@ class CalculatorPanel:
     def _calculate(self) -> None:
         if self.pending_operator is None or self.pending_value is None:
             return
-        current = self.display.get()
-        if current == "Error":
+        current = self._read_current_value()
+        if current is None:
             return
 
         result = self._apply(
             self.pending_value,
-            float(current),
+            current,
             self.pending_operator,
         )
         self.pending_value = None
@@ -191,6 +195,17 @@ class CalculatorPanel:
             return
         self.display.set(self._format(result))
         self.replace_display = True
+
+    def _read_current_value(self) -> Optional[float]:
+        try:
+            value = float(self.display.get())
+        except ValueError:
+            self._show_error()
+            return None
+        if not math.isfinite(value):
+            self._show_error()
+            return None
+        return value
 
     @staticmethod
     def _apply(left: float, right: float, operator: str) -> Optional[float]:
@@ -205,7 +220,7 @@ class CalculatorPanel:
                 return None
             result = left / right
         else:
-            raise ValueError(f"Unknown calculator operator: {operator}")
+            return None
 
         return result if math.isfinite(result) else None
 
