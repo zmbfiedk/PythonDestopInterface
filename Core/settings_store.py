@@ -3,12 +3,15 @@ import json
 from pathlib import Path
 from typing import Optional
 
+from theme import THEME_NAMES
+
 
 @dataclass(frozen=True)
 class AppSettings:
     time_format: str = "24-hour"
     show_seconds: bool = True
     first_day_of_week: str = "Monday"
+    theme: str = "Paper"
 
 
 class SettingsStore:
@@ -50,6 +53,7 @@ class SettingsStore:
                 "first_day_of_week",
                 AppSettings.first_day_of_week,
             ),
+            theme=values.get("theme", AppSettings.theme),
         )
         self._validate(settings)
         return settings
@@ -73,3 +77,7 @@ class SettingsStore:
             raise ValueError("Show seconds must be a boolean.")
         if settings.first_day_of_week not in cls._WEEK_START_DAYS:
             raise ValueError("Week must start on Monday or Sunday.")
+        if settings.theme not in THEME_NAMES:
+            raise ValueError(
+                f"Theme must be one of: {', '.join(THEME_NAMES)}."
+            )

@@ -21,3 +21,5 @@ Run `python Main.py` (or `py Main.py` on Windows) to open the resizable desktop 
 
 The interface uses Tkinter with a shared paper-and-ink theme. Adjust colors, typography, and spacing in `theme.py`; bundled Fraunces and DM Sans fonts are in `Assets/Fonts` with their SIL Open Font License files.
 
+The Settings app saves either the Paper or Night color theme alongside clock and calendar preferences. Restart the desktop after changing themes to apply the new palette.
+

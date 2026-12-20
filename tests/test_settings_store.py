@@ -21,7 +21,7 @@ class SettingsStoreTests(unittest.TestCase):
         self.assertEqual(self.store.load_settings(), AppSettings())
 
     def test_saved_settings_round_trip(self) -> None:
-        settings = AppSettings("12-hour", False, "Sunday")
+        settings = AppSettings("12-hour", False, "Sunday", "Night")
 
         self.store.save_settings(settings)
 
@@ -32,7 +32,25 @@ class SettingsStoreTests(unittest.TestCase):
                 "time_format": "12-hour",
                 "show_seconds": False,
                 "first_day_of_week": "Sunday",
+                "theme": "Night",
             },
+        )
+
+    def test_existing_settings_default_to_paper_theme(self) -> None:
+        self.path.write_text(
+            json.dumps(
+                {
+                    "time_format": "12-hour",
+                    "show_seconds": False,
+                    "first_day_of_week": "Sunday",
+                }
+            ),
+            encoding="utf-8",
+        )
+
+        self.assertEqual(
+            self.store.load_settings(),
+            AppSettings("12-hour", False, "Sunday"),
         )
 
     def test_invalid_json_is_reported(self) -> None:
@@ -48,6 +66,12 @@ class SettingsStoreTests(unittest.TestCase):
         )
 
         with self.assertRaisesRegex(ValueError, "Time format"):
+            self.store.load_settings()
+
+    def test_invalid_theme_is_rejected(self) -> None:
+        self.path.write_text(json.dumps({"theme": "Unsupported"}), encoding="utf-8")
+
+        with self.assertRaisesRegex(ValueError, "Theme must be one of"):
             self.store.load_settings()
 
 

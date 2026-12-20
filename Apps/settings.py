@@ -3,7 +3,7 @@ from tkinter import messagebox, ttk
 
 from Core.settings_store import AppSettings, SettingsStore
 from Core.window_manager import create_application_window
-from theme import SPACING
+from theme import SPACING, THEME_NAMES
 
 
 class SettingsPanel:
@@ -33,11 +33,13 @@ class SettingsPanel:
             parent,
             value=settings.first_day_of_week,
         )
+        self.theme = tk.StringVar(parent, value=settings.theme)
+        self.current_theme = settings.theme
         self._build(parent)
 
     def _build(self, parent: ttk.Frame) -> None:
         parent.columnconfigure(0, weight=1)
-        parent.rowconfigure(2, weight=1)
+        parent.rowconfigure(3, weight=1)
         ttk.Label(
             parent,
             text="Choose how your desktop apps behave.",
@@ -49,13 +51,28 @@ class SettingsPanel:
             pady=(0, SPACING["md"]),
         )
 
+        appearance_group = ttk.LabelFrame(
+            parent,
+            text="Appearance",
+            padding=SPACING["md"],
+        )
+        appearance_group.grid(row=1, column=0, sticky="ew", pady=(0, SPACING["sm"]))
+        ttk.Label(appearance_group, text="Color theme").pack(side="left")
+        for theme_name in THEME_NAMES:
+            ttk.Radiobutton(
+                appearance_group,
+                text=theme_name,
+                value=theme_name,
+                variable=self.theme,
+            ).pack(side="left", padx=(SPACING["md"], 0))
+
         clock_group = ttk.LabelFrame(
             parent,
             text="Clock",
             padding=SPACING["md"],
         )
         clock_group.grid(
-            row=1,
+            row=2,
             column=0,
             sticky="ew",
             pady=(0, SPACING["sm"]),
@@ -91,7 +108,7 @@ class SettingsPanel:
             text="Calendar",
             padding=SPACING["md"],
         )
-        calendar_group.grid(row=2, column=0, sticky="new")
+        calendar_group.grid(row=3, column=0, sticky="new")
         ttk.Label(calendar_group, text="First day of the week").pack(anchor="w")
         choices = ttk.Frame(calendar_group)
         choices.pack(anchor="w", pady=(SPACING["xs"], 0))
@@ -105,7 +122,7 @@ class SettingsPanel:
 
         footer = ttk.Frame(parent)
         footer.grid(
-            row=3,
+            row=4,
             column=0,
             sticky="ew",
             pady=(SPACING["md"], 0),
@@ -127,7 +144,9 @@ class SettingsPanel:
             time_format=self.time_format.get(),
             show_seconds=self.show_seconds.get(),
             first_day_of_week=self.first_day_of_week.get(),
+            theme=self.theme.get(),
         )
+        theme_changed = settings.theme != self.current_theme
         try:
             self.store.save_settings(settings)
         except (OSError, ValueError) as error:
@@ -139,7 +158,12 @@ class SettingsPanel:
             )
             return
 
-        self.status.set("Changes saved. Reopen Clock or Calendar to apply them.")
+        if theme_changed:
+            self.status.set("Theme saved. Restart the desktop to apply it.")
+        else:
+            self.status.set(
+                "Changes saved. Reopen Clock or Calendar to apply them."
+            )
 
 
 def build_settings_panel(parent: ttk.Frame) -> None:
@@ -147,4 +171,7 @@ def build_settings_panel(parent: ttk.Frame) -> None:
 
 
 def open_app(parent: tk.Misc) -> tk.Toplevel:
-    return create_application_window(parent, "Settings", build_settings_panel)
+    window = create_application_window(parent, "Settings", build_settings_panel)
+    window.geometry("720x560")
+    window.minsize(520, 540)
+    return window

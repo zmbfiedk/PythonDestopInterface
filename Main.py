@@ -1,15 +1,17 @@
 import datetime
 import tkinter as tk
-from tkinter import ttk
+from tkinter import messagebox, ttk
 from typing import Callable, Dict, Optional, Tuple
 
 from Core.app_manager import launch_app
+from Core.settings_store import AppSettings, SettingsStore
 from theme import (
     COLORS,
     FONT_SIZES,
     SPACING,
     configure_theme,
     font_spec,
+    set_active_theme,
 )
 
 
@@ -325,6 +327,16 @@ def create_main_window() -> tk.Tk:
     root.title("Python Desktop Interface")
     root.geometry("1120x760")
     root.minsize(940, 620)
+    try:
+        settings = SettingsStore().load_settings()
+    except (OSError, ValueError) as error:
+        messagebox.showerror(
+            "Preferences error",
+            f"Could not load preferences:\n{error}",
+            parent=root,
+        )
+        settings = AppSettings()
+    set_active_theme(settings.theme)
     families = configure_theme(root)
 
     shell = tk.Frame(root, background=COLORS["paper"])

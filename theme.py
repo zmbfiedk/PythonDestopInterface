@@ -9,13 +9,25 @@ from tkinter import ttk
 from typing import Dict, Tuple
 
 
-COLORS = {
-    "paper": "#F2EBDD",
-    "panel": "#E8E0D0",
-    "ink": "#242D27",
-    "forest": "#3D5142",
-    "accent": "#B74E35",
+THEMES = {
+    "Paper": {
+        "paper": "#F2EBDD",
+        "panel": "#E8E0D0",
+        "ink": "#242D27",
+        "forest": "#3D5142",
+        "accent": "#B74E35",
+    },
+    "Night": {
+        "paper": "#202823",
+        "panel": "#303B34",
+        "ink": "#F2EBDD",
+        "forest": "#405949",
+        "accent": "#D98967",
+    },
 }
+THEME_NAMES = tuple(THEMES)
+ACTIVE_THEME = "Paper"
+COLORS = dict(THEMES[ACTIVE_THEME])
 
 FONT_FALLBACKS = {
     "display": ("Georgia", "Times New Roman"),
@@ -67,6 +79,16 @@ _FONT_FILES = (
     Path(__file__).parent / "Assets" / "Fonts" / "Fraunces.ttf",
     Path(__file__).parent / "Assets" / "Fonts" / "DM-Sans.ttf",
 )
+
+
+def set_active_theme(name: str) -> None:
+    """Select one of the bundled palettes for subsequently built windows."""
+    if name not in THEMES:
+        raise ValueError(f"Unknown theme: {name}")
+    global ACTIVE_THEME
+    ACTIVE_THEME = name
+    COLORS.clear()
+    COLORS.update(THEMES[name])
 
 
 def _register_private_fonts(root: tk.Misc) -> None:
