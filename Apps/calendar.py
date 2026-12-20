@@ -45,7 +45,7 @@ class CalendarPanel:
                 families, "text", FONT_SIZES["calendar_weekday"], "bold"
             ),
             anchor="center",
-            padding=SPACING["xs"],
+            padding=0,
         )
         style.configure(
             "CalendarDay.TLabel",
@@ -53,7 +53,7 @@ class CalendarPanel:
                 families, "text", FONT_SIZES["calendar_day"]
             ),
             anchor="center",
-            padding=SPACING["xs"],
+            padding=0,
         )
         style.configure(
             "CalendarToday.TLabel",
@@ -63,7 +63,7 @@ class CalendarPanel:
             foreground=COLORS["accent"],
             background=COLORS["panel"],
             anchor="center",
-            padding=SPACING["xs"],
+            padding=0,
         )
 
     def _build(self, parent: ttk.Frame) -> None:
@@ -72,6 +72,7 @@ class CalendarPanel:
         ttk.Button(
             header,
             text="Previous",
+            style="CalendarNav.TButton",
             command=lambda: self._change_month(-1),
         ).pack(side="left")
         self.month_heading = ttk.Label(
@@ -83,11 +84,12 @@ class CalendarPanel:
         ttk.Button(
             header,
             text="Next",
+            style="CalendarNav.TButton",
             command=lambda: self._change_month(1),
         ).pack(side="right")
 
         self.days_grid = ttk.Frame(parent)
-        self.days_grid.pack(fill="both", expand=True, pady=(SPACING["sm"], 0))
+        self.days_grid.pack(fill="both", expand=True, pady=(SPACING["xs"], 0))
         weekdays = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
         if self.month_calendar.firstweekday == calendar_module.SUNDAY:
             weekdays = ("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat")
@@ -138,8 +140,8 @@ class CalendarPanel:
                     row=week_index,
                     column=weekday_index,
                     sticky="nsew",
-                    padx=SPACING["xs"],
-                    pady=SPACING["xs"],
+                    padx=SPACING["xxs"],
+                    pady=SPACING["xxs"],
                 )
 
 

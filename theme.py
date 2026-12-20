@@ -38,21 +38,22 @@ FONT_SIZES = {
     "clock_display": 40,
     "clock_date": 14,
     "calendar_month": 18,
-    "calendar_weekday": 11,
-    "calendar_day": 12,
+    "calendar_weekday": 10,
+    "calendar_day": 11,
     "notes_title": 14,
     "notes_body": 12,
     "rail_brand": 25,
 }
 
 SPACING = {
+    "xxs": 1,
     "xs": 4,
     "sm": 8,
     "md": 14,
     "lg": 22,
     "xl": 36,
     "page": 42,
-    "app_page": 24,
+    "app_page": 16,
     "app_gap": 10,
     "app_nav": 12,
 }
@@ -312,5 +313,10 @@ def configure_theme(root: tk.Misc) -> Dict[str, str]:
         "LauncherQuiet.TButton",
         background=[("active", COLORS["forest"]), ("pressed", COLORS["accent"])],
         foreground=[("active", COLORS["paper"]), ("pressed", COLORS["paper"])],
+    )
+    style.configure(
+        "CalendarNav.TButton",
+        font=font_spec(families, "text", FONT_SIZES["small"], "bold"),
+        padding=(SPACING["xs"], SPACING["xxs"]),
     )
     return families
