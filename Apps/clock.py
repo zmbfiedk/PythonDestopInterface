@@ -2,7 +2,9 @@ import datetime
 import tkinter as tk
 from tkinter import ttk
 
+from Core.settings_store import SettingsStore
 from Core.window_manager import create_application_window
+from theme import COLORS, FONT_SIZES, SPACING, font_spec, load_font_families
 
 
 class ClockPanel:
@@ -13,24 +15,32 @@ class ClockPanel:
         self.time_text = tk.StringVar(parent)
         self.date_text = tk.StringVar(parent)
         self._after_id = None
+        self.settings = SettingsStore().load_settings()
+        families = load_font_families(parent)
 
         style = ttk.Style(parent)
         style.configure(
             "ClockCaption.TLabel",
-            font=("TkDefaultFont", 11, "bold"),
-            foreground="#64748b",
+            font=font_spec(
+                families, "mono", FONT_SIZES["clock_caption"], "bold"
+            ),
+            foreground=COLORS["forest"],
             anchor="center",
         )
         style.configure(
             "ClockTime.TLabel",
-            font=("TkDefaultFont", 48, "bold"),
-            foreground="#0f172a",
+            font=font_spec(
+                families, "text", FONT_SIZES["clock_display"], "bold"
+            ),
+            foreground=COLORS["ink"],
             anchor="center",
         )
         style.configure(
             "ClockDate.TLabel",
-            font=("TkDefaultFont", 16),
-            foreground="#475569",
+            font=font_spec(
+                families, "text", FONT_SIZES["clock_date"]
+            ),
+            foreground=COLORS["forest"],
             anchor="center",
         )
 
@@ -50,7 +60,7 @@ class ClockPanel:
             display,
             textvariable=self.time_text,
             style="ClockTime.TLabel",
-        ).grid(row=1, column=0, pady=8)
+        ).grid(row=1, column=0, pady=SPACING["sm"])
         ttk.Label(
             display,
             textvariable=self.date_text,
@@ -63,7 +73,14 @@ class ClockPanel:
     def _update_time(self) -> None:
         self._after_id = None
         now = datetime.datetime.now().astimezone()
-        self.time_text.set(now.strftime("%H:%M:%S"))
+        twelve_hour = self.settings.time_format == "12-hour"
+        time_format = "%I:%M:%S %p" if twelve_hour else "%H:%M:%S"
+        if not self.settings.show_seconds:
+            time_format = time_format.replace(":%S", "")
+        formatted_time = now.strftime(time_format)
+        self.time_text.set(
+            formatted_time.lstrip("0") if twelve_hour else formatted_time
+        )
         self.date_text.set(now.strftime("%A, %B %d, %Y"))
         delay = max(1, 1000 - now.microsecond // 1000)
         self._after_id = self.parent.after(delay, self._update_time)

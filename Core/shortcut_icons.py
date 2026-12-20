@@ -1,9 +1,11 @@
 import tkinter as tk
 
+from theme import COLORS
+
 
 def draw_shortcut_icon(canvas: tk.Canvas, app_name: str, color: str) -> None:
     """Draw a small, dependency-free icon for a desktop shortcut."""
-    background = "#1e293b"
+    background = COLORS["panel"]
     if app_name == "Calculator":
         canvas.create_rectangle(13, 5, 43, 51, outline=color, width=2)
         canvas.create_rectangle(18, 10, 38, 19, outline=color, width=2)
@@ -48,4 +50,4 @@ def draw_shortcut_icon(canvas: tk.Canvas, app_name: str, color: str) -> None:
             7, 14, 21, 14, 25, 19, 49, 19, 49, 44, 7, 44,
             fill=color, outline=color, width=2,
         )
-        canvas.create_line(9, 24, 47, 24, fill="#dbeafe", width=2)
+        canvas.create_line(9, 24, 47, 24, fill=COLORS["paper"], width=2)

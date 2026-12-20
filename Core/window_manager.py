@@ -3,6 +3,7 @@ from tkinter import ttk
 from typing import Callable, Optional
 
 from Core.navigation import add_home_navigation
+from theme import SPACING, configure_theme
 
 
 def create_application_window(
@@ -16,21 +17,9 @@ def create_application_window(
     window.geometry("720x480")
     window.minsize(480, 320)
 
-    style = ttk.Style(window)
-    style.configure(
-        "AppNavigation.TButton",
-        font=("TkDefaultFont", 12, "bold"),
-    )
-    style.configure(
-        "AppTitle.TLabel",
-        font=("TkDefaultFont", 24, "bold"),
-    )
-    style.configure(
-        "AppBody.TLabel",
-        font=("TkDefaultFont", 14),
-    )
+    configure_theme(window)
 
-    content = ttk.Frame(window, padding=32)
+    content = ttk.Frame(window, padding=SPACING["app_page"])
     content.pack(fill="both", expand=True)
     add_home_navigation(parent, window, content)
     ttk.Label(
@@ -40,7 +29,7 @@ def create_application_window(
     ).pack(anchor="w")
 
     body = ttk.Frame(content)
-    body.pack(fill="both", expand=True, pady=(16, 0))
+    body.pack(fill="both", expand=True, pady=(SPACING["app_gap"], 0))
     if content_builder is None:
         ttk.Label(
             body,

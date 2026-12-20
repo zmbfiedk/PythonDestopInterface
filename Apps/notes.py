@@ -4,6 +4,13 @@ from typing import Optional
 
 from Core.notes_store import Note, NotesStore
 from Core.window_manager import create_application_window
+from theme import (
+    COLORS,
+    FONT_SIZES,
+    SPACING,
+    font_spec,
+    load_font_families,
+)
 
 
 class NotesPanel:
@@ -21,11 +28,14 @@ class NotesPanel:
         self._load_notes()
 
     def _build(self, parent: ttk.Frame) -> None:
+        families = load_font_families(parent)
         style = ttk.Style(parent)
         style.configure(
             "NotesTitle.TEntry",
-            font=("TkDefaultFont", 16, "bold"),
-            padding=8,
+            font=font_spec(
+                families, "text", FONT_SIZES["notes_title"], "bold"
+            ),
+            padding=SPACING["sm"],
         )
 
         parent.columnconfigure(0, weight=1, minsize=150)
@@ -33,14 +43,24 @@ class NotesPanel:
         parent.rowconfigure(0, weight=1)
 
         sidebar = ttk.Frame(parent)
-        sidebar.grid(row=0, column=0, sticky="nsew", padx=(0, 12))
+        sidebar.grid(
+            row=0,
+            column=0,
+            sticky="nsew",
+            padx=(0, SPACING["md"]),
+        )
         sidebar.columnconfigure(0, weight=1)
         sidebar.rowconfigure(1, weight=1)
         ttk.Label(
             sidebar,
             text="Saved notes",
             style="AppBody.TLabel",
-        ).grid(row=0, column=0, sticky="w", pady=(0, 8))
+        ).grid(
+            row=0,
+            column=0,
+            sticky="w",
+            pady=(0, SPACING["sm"]),
+        )
 
         self.notes_list = ttk.Treeview(
             sidebar,
@@ -64,7 +84,13 @@ class NotesPanel:
             sidebar,
             text="New note",
             command=self._new_note,
-        ).grid(row=2, column=0, columnspan=2, sticky="ew", pady=(8, 0))
+        ).grid(
+            row=2,
+            column=0,
+            columnspan=2,
+            sticky="ew",
+            pady=(SPACING["sm"], 0),
+        )
 
         editor = ttk.Frame(parent)
         editor.grid(row=0, column=1, sticky="nsew")
@@ -72,7 +98,12 @@ class NotesPanel:
         editor.rowconfigure(2, weight=1)
 
         toolbar = ttk.Frame(editor)
-        toolbar.grid(row=0, column=0, sticky="ew", pady=(0, 10))
+        toolbar.grid(
+            row=0,
+            column=0,
+            sticky="ew",
+            pady=(0, SPACING["sm"]),
+        )
         toolbar.columnconfigure(2, weight=1)
         ttk.Button(
             toolbar,
@@ -85,7 +116,7 @@ class NotesPanel:
             command=self._delete_note,
             state="disabled",
         )
-        self.delete_button.grid(row=0, column=1, padx=(8, 0))
+        self.delete_button.grid(row=0, column=1, padx=(SPACING["sm"], 0))
         ttk.Label(
             toolbar,
             textvariable=self.status,
@@ -96,7 +127,12 @@ class NotesPanel:
             editor,
             textvariable=self.title,
             style="NotesTitle.TEntry",
-        ).grid(row=1, column=0, sticky="ew", pady=(0, 10))
+        ).grid(
+            row=1,
+            column=0,
+            sticky="ew",
+            pady=(0, SPACING["sm"]),
+        )
 
         text_frame = ttk.Frame(editor)
         text_frame.grid(row=2, column=0, sticky="nsew")
@@ -106,18 +142,28 @@ class NotesPanel:
             text_frame,
             wrap="word",
             undo=True,
-            font=("TkDefaultFont", 14),
-            padx=12,
-            pady=12,
+            font=font_spec(families, "text", FONT_SIZES["notes_body"]),
+            padx=SPACING["md"],
+            pady=SPACING["md"],
             relief="solid",
             borderwidth=1,
+            background=COLORS["paper"],
+            foreground=COLORS["ink"],
+            insertbackground=COLORS["accent"],
+            selectbackground=COLORS["forest"],
+            selectforeground=COLORS["paper"],
         )
         self.text.grid(row=0, column=0, sticky="nsew")
         ttk.Button(
             editor,
             text="Clear text",
             command=self._clear_text,
-        ).grid(row=3, column=0, sticky="e", pady=(8, 0))
+        ).grid(
+            row=3,
+            column=0,
+            sticky="e",
+            pady=(SPACING["sm"], 0),
+        )
         text_frame.grid_rowconfigure(0, weight=1)
         editor.rowconfigure(2, weight=1)
 

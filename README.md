@@ -15,5 +15,9 @@ Tkinter supports the planned interface:
 
 ## Running the application
 
-Run `python Main.py` (or `py Main.py` on Windows) to open the resizable desktop home screen. Select a shortcut to open its app window; use Home or close that window to return. The calculator supports basic arithmetic, Calendar and Clock are interactive, and Notes loads, saves, and deletes notes in `Data/Notes.json`. Settings and File Manager remain placeholders.
+Run `python Main.py` (or `py Main.py` on Windows) to open the resizable desktop home screen. Select a shortcut to open its app window; use Home or close that window to return. The calculator supports basic arithmetic, Calendar and Clock are interactive, and Notes loads, saves, and deletes notes in `Data/Notes.json`. Settings saves clock and calendar preferences to `Data/Settings.json`; File Manager remains a placeholder.
+
+## Appearance
+
+The interface uses Tkinter with a shared paper-and-ink theme. Adjust colors, typography, and spacing in `theme.py`; bundled Fraunces and DM Sans fonts are in `Assets/Fonts` with their SIL Open Font License files.
 

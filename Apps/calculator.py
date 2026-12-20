@@ -4,6 +4,7 @@ from tkinter import ttk
 from typing import Optional
 
 from Core.window_manager import create_application_window
+from theme import COLORS, FONT_SIZES, SPACING, font_spec, load_font_families
 
 
 class CalculatorPanel:
@@ -24,27 +25,36 @@ class CalculatorPanel:
         self._build(parent)
 
     def _build(self, parent: ttk.Frame) -> None:
+        families = load_font_families(parent)
         style = ttk.Style(parent)
         style.configure(
             "Calculator.TButton",
-            font=("TkDefaultFont", 16, "bold"),
-            padding=(8, 12),
+            font=font_spec(
+                families, "text", FONT_SIZES["calculator_button"], "bold"
+            ),
+            padding=(SPACING["sm"], SPACING["xs"]),
         )
         style.configure(
             "CalculatorOperator.TButton",
-            font=("TkDefaultFont", 16, "bold"),
-            padding=(8, 12),
-            foreground="#1d4ed8",
+            font=font_spec(
+                families, "text", FONT_SIZES["calculator_button"], "bold"
+            ),
+            padding=(SPACING["sm"], SPACING["xs"]),
+            foreground=COLORS["accent"],
         )
         style.configure(
             "CalculatorUtility.TButton",
-            font=("TkDefaultFont", 14, "bold"),
-            padding=(8, 12),
+            font=font_spec(
+                families, "text", FONT_SIZES["calculator_utility"], "bold"
+            ),
+            padding=(SPACING["sm"], SPACING["xs"]),
         )
         style.configure(
             "CalculatorDisplay.TEntry",
-            font=("TkDefaultFont", 30),
-            padding=12,
+            font=font_spec(
+                families, "text", FONT_SIZES["calculator_display"]
+            ),
+            padding=SPACING["sm"],
         )
 
         for column in range(4):
@@ -59,7 +69,13 @@ class CalculatorPanel:
             justify="right",
             style="CalculatorDisplay.TEntry",
         )
-        display.grid(row=0, column=0, columnspan=4, sticky="nsew", pady=(0, 8))
+        display.grid(
+            row=0,
+            column=0,
+            columnspan=4,
+            sticky="nsew",
+            pady=(0, SPACING["sm"]),
+        )
 
         buttons = (
             ("C", 1, 0, 1, 1),
@@ -100,8 +116,8 @@ class CalculatorPanel:
                 rowspan=rowspan,
                 columnspan=columnspan,
                 sticky="nsew",
-                padx=4,
-                pady=4,
+                padx=SPACING["xs"],
+                pady=SPACING["xs"],
             )
 
     def _press(self, value: str) -> None:

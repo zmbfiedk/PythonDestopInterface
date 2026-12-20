@@ -3,7 +3,9 @@ import datetime
 import tkinter as tk
 from tkinter import ttk
 
+from Core.settings_store import SettingsStore
 from Core.window_manager import create_application_window
+from theme import COLORS, FONT_SIZES, SPACING, font_spec, load_font_families
 
 
 class CalendarPanel:
@@ -13,8 +15,14 @@ class CalendarPanel:
         self.today = datetime.date.today()
         self.year = self.today.year
         self.month = self.today.month
+        settings = SettingsStore().load_settings()
+        first_weekday = (
+            calendar_module.SUNDAY
+            if settings.first_day_of_week == "Sunday"
+            else calendar_module.MONDAY
+        )
         self.month_calendar = calendar_module.Calendar(
-            firstweekday=calendar_module.MONDAY
+            firstweekday=first_weekday
         )
 
         self._configure_styles(parent)
@@ -23,30 +31,39 @@ class CalendarPanel:
 
     @staticmethod
     def _configure_styles(parent: ttk.Frame) -> None:
+        families = load_font_families(parent)
         style = ttk.Style(parent)
         style.configure(
             "CalendarMonth.TLabel",
-            font=("TkDefaultFont", 20, "bold"),
+            font=font_spec(
+                families, "display", FONT_SIZES["calendar_month"], "bold"
+            ),
         )
         style.configure(
             "CalendarWeekday.TLabel",
-            font=("TkDefaultFont", 13, "bold"),
+            font=font_spec(
+                families, "text", FONT_SIZES["calendar_weekday"], "bold"
+            ),
             anchor="center",
-            padding=6,
+            padding=SPACING["xs"],
         )
         style.configure(
             "CalendarDay.TLabel",
-            font=("TkDefaultFont", 14),
+            font=font_spec(
+                families, "text", FONT_SIZES["calendar_day"]
+            ),
             anchor="center",
-            padding=8,
+            padding=SPACING["xs"],
         )
         style.configure(
             "CalendarToday.TLabel",
-            font=("TkDefaultFont", 14, "bold"),
-            foreground="#1d4ed8",
-            background="#dbeafe",
+            font=font_spec(
+                families, "text", FONT_SIZES["calendar_day"], "bold"
+            ),
+            foreground=COLORS["accent"],
+            background=COLORS["panel"],
             anchor="center",
-            padding=8,
+            padding=SPACING["xs"],
         )
 
     def _build(self, parent: ttk.Frame) -> None:
@@ -70,10 +87,11 @@ class CalendarPanel:
         ).pack(side="right")
 
         self.days_grid = ttk.Frame(parent)
-        self.days_grid.pack(fill="both", expand=True, pady=(12, 0))
-        for column, weekday in enumerate(
-            ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
-        ):
+        self.days_grid.pack(fill="both", expand=True, pady=(SPACING["sm"], 0))
+        weekdays = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+        if self.month_calendar.firstweekday == calendar_module.SUNDAY:
+            weekdays = ("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat")
+        for column, weekday in enumerate(weekdays):
             self.days_grid.columnconfigure(column, weight=1, uniform="weekday")
             ttk.Label(
                 self.days_grid,
@@ -120,8 +138,8 @@ class CalendarPanel:
                     row=week_index,
                     column=weekday_index,
                     sticky="nsew",
-                    padx=2,
-                    pady=2,
+                    padx=SPACING["xs"],
+                    pady=SPACING["xs"],
                 )
 
 
