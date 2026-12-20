@@ -15,7 +15,18 @@ Tkinter supports the planned interface:
 
 ## Running the application
 
-Run `python Main.py` (or `py Main.py` on Windows) to open the resizable desktop home screen. Select a shortcut to open its app window; use Home or close that window to return. The calculator supports basic arithmetic, Calendar and Clock are interactive, and Notes loads, saves, and deletes notes in `Data/Notes.json`. Settings saves clock and calendar preferences to `Data/Settings.json`; File Manager remains a placeholder.
+Run `python Main.py` (or `py Main.py` on Windows) to open the resizable desktop home screen. Select a shortcut to open its app window; use Home or close that window to return. The calculator supports basic arithmetic, Calendar and Clock are interactive, Notes loads, saves, and deletes notes in `Data/Notes.json`, and File Manager browses a sample workspace and opens built-in apps without accessing local files. Settings saves clock, calendar, and appearance preferences to `Data/Settings.json`.
+
+## Building for Windows
+
+Python 3.15 with Tkinter is the tested runtime. From the project directory, install the pinned build tool and create the windowed, one-folder executable:
+
+```powershell
+py -3.15 -m pip install -r requirements-build.txt
+py -3.15 -m PyInstaller --clean --noconfirm PythonDesktopInterface.spec
+```
+
+Run `dist\PythonDesktopInterface\PythonDesktopInterface.exe`. Keep the full `dist\PythonDesktopInterface` folder together when moving or distributing the app; the bundled fonts and runtime files are stored alongside the executable. The packaged app saves notes and preferences in `%APPDATA%\PythonDesktopInterface`, separate from the source `Data` directory.
 
 ## Appearance
 

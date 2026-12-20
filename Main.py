@@ -4,6 +4,7 @@ from tkinter import messagebox, ttk
 from typing import Callable, Dict, Optional, Tuple
 
 from Core.app_manager import launch_app
+from Core.shortcut_icons import draw_shortcut_icon
 from Core.settings_store import AppSettings, SettingsStore
 from theme import (
     COLORS,
@@ -23,63 +24,6 @@ APPS = (
     ("File Manager", "Find what is on disk."),
     ("Settings", "Set your defaults."),
 )
-
-
-def _draw_icon(canvas: tk.Canvas, app_name: str) -> None:
-    ink = COLORS["ink"]
-    accent = COLORS["accent"]
-
-    if app_name == "Calculator":
-        canvas.create_rectangle(10, 4, 43, 45, outline=ink, width=2)
-        canvas.create_rectangle(15, 9, 38, 17, outline=accent, width=2)
-        for x in (18, 27, 36):
-            for y in (24, 32, 40):
-                canvas.create_oval(x - 1, y - 1, x + 1, y + 1, fill=ink, outline=ink)
-    elif app_name == "Calendar":
-        canvas.create_rectangle(7, 10, 46, 44, outline=ink, width=2)
-        canvas.create_line(7, 20, 46, 20, fill=accent, width=2)
-        canvas.create_line(16, 6, 16, 14, fill=ink, width=2)
-        canvas.create_line(37, 6, 37, 14, fill=ink, width=2)
-        for x in (19, 28, 37):
-            for y in (27, 35):
-                canvas.create_oval(x - 1, y - 1, x + 1, y + 1, fill=ink, outline=ink)
-    elif app_name == "Clock":
-        canvas.create_oval(7, 5, 46, 44, outline=ink, width=2)
-        canvas.create_line(27, 25, 27, 13, fill=accent, width=2)
-        canvas.create_line(27, 25, 37, 30, fill=ink, width=2)
-        canvas.create_oval(25, 23, 29, 27, fill=ink, outline=ink)
-    elif app_name == "Notes":
-        canvas.create_polygon(
-            11, 5, 34, 5, 43, 14, 43, 45, 11, 45,
-            outline=ink,
-            fill=COLORS["panel"],
-            width=2,
-        )
-        canvas.create_line(34, 5, 34, 14, 43, 14, fill=accent, width=2)
-        for y in (23, 30, 37):
-            canvas.create_line(17, y, 36, y, fill=ink, width=1)
-    elif app_name == "Settings":
-        for x1, y1, x2, y2 in (
-            (27, 4, 27, 11),
-            (27, 38, 27, 45),
-            (6, 24, 13, 24),
-            (41, 24, 48, 24),
-            (12, 9, 17, 14),
-            (37, 34, 42, 39),
-            (12, 39, 17, 34),
-            (37, 14, 42, 9),
-        ):
-            canvas.create_line(x1, y1, x2, y2, fill=ink, width=3)
-        canvas.create_oval(14, 11, 40, 37, outline=ink, width=2)
-        canvas.create_oval(22, 19, 32, 29, outline=accent, width=2)
-    else:
-        canvas.create_polygon(
-            6, 13, 21, 13, 25, 18, 48, 18, 48, 43, 6, 43,
-            outline=ink,
-            fill=COLORS["panel"],
-            width=2,
-        )
-        canvas.create_line(8, 24, 46, 24, fill=accent, width=2)
 
 
 def _bind_clickable_card(
@@ -169,7 +113,7 @@ def _build_tool_card(
         padx=(SPACING["md"], SPACING["sm"]),
         pady=(SPACING["md"], SPACING["sm"]),
     )
-    _draw_icon(icon, app_name)
+    draw_shortcut_icon(icon, app_name, COLORS["accent"])
 
     title = tk.Label(
         card,

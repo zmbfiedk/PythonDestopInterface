@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from typing import Optional
 
+from Core.app_paths import get_data_directory
 from theme import THEME_NAMES
 
 
@@ -24,7 +25,7 @@ class SettingsStore:
         self.path = (
             Path(path)
             if path is not None
-            else Path(__file__).resolve().parents[1] / "Data" / "Settings.json"
+            else get_data_directory() / "Settings.json"
         )
 
     def load_settings(self) -> AppSettings:

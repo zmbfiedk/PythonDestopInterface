@@ -67,7 +67,6 @@ SPACING = {
     "page": 42,
     "app_page": 16,
     "app_gap": 10,
-    "app_nav": 12,
 }
 
 RADII = {
@@ -188,7 +187,7 @@ def configure_theme(root: tk.Misc) -> Dict[str, str]:
         "TButton",
         background=COLORS["panel"],
         foreground=COLORS["ink"],
-        padding=(SPACING["md"], SPACING["sm"]),
+        padding=(SPACING["sm"], SPACING["xs"]),
         relief="flat",
         borderwidth=0,
         focusthickness=1,
@@ -311,6 +310,22 @@ def configure_theme(root: tk.Misc) -> Dict[str, str]:
     style.configure(
         "AppNavigation.TButton",
         font=font_spec(families, "text", FONT_SIZES["small"], "bold"),
+        foreground=COLORS["forest"],
+        padding=(SPACING["sm"], SPACING["xs"]),
+    )
+    style.map(
+        "AppNavigation.TButton",
+        background=[("active", COLORS["forest"]), ("pressed", COLORS["accent"])],
+        foreground=[("active", COLORS["paper"]), ("pressed", COLORS["paper"])],
+    )
+    style.configure(
+        "AppEyebrow.TLabel",
+        foreground=COLORS["accent"],
+        font=font_spec(families, "mono", FONT_SIZES["tiny"], "bold"),
+    )
+    style.configure(
+        "AppDivider.TFrame",
+        background=COLORS["panel"],
     )
     style.configure(
         "LauncherAction.TButton",

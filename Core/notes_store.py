@@ -4,6 +4,8 @@ from pathlib import Path
 from typing import List, Optional
 from uuid import uuid4
 
+from Core.app_paths import get_data_directory
+
 
 @dataclass(frozen=True)
 class Note:
@@ -19,7 +21,7 @@ class NotesStore:
         self.path = (
             Path(path)
             if path is not None
-            else Path(__file__).resolve().parents[1] / "Data" / "Notes.json"
+            else get_data_directory() / "Notes.json"
         )
 
     def load_notes(self) -> List[Note]:

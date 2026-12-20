@@ -48,6 +48,21 @@ class CalculatorPanel:
                 families, "text", FONT_SIZES["calculator_utility"], "bold"
             ),
             padding=(SPACING["sm"], SPACING["xs"]),
+            foreground=COLORS["forest"],
+        )
+        style.configure(
+            "CalculatorEquals.TButton",
+            font=font_spec(
+                families, "text", FONT_SIZES["calculator_button"], "bold"
+            ),
+            padding=(SPACING["sm"], SPACING["xs"]),
+            background=COLORS["forest"],
+            foreground=COLORS["paper"],
+        )
+        style.map(
+            "CalculatorEquals.TButton",
+            background=[("active", COLORS["accent"]), ("pressed", COLORS["accent"])],
+            foreground=[("active", COLORS["paper"]), ("pressed", COLORS["paper"])],
         )
         style.configure(
             "CalculatorDisplay.TEntry",
@@ -98,7 +113,9 @@ class CalculatorPanel:
             (".", 5, 2, 1, 1),
         )
         for label, row, column, rowspan, columnspan in buttons:
-            if label in self._OPERATORS or label == "=":
+            if label == "=":
+                button_style = "CalculatorEquals.TButton"
+            elif label in self._OPERATORS:
                 button_style = "CalculatorOperator.TButton"
             elif label in ("C", "DEL"):
                 button_style = "CalculatorUtility.TButton"
