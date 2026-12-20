@@ -4,6 +4,31 @@ A small desktop workspace containing everyday utilities in separate windows. The
 
 The interface is built with Python's standard-library Tkinter and themed `ttk` widgets. It uses a paper-and-ink visual style with bundled Fraunces and DM Sans fonts.
 
+## How the project fits together
+
+```mermaid
+flowchart LR
+    User[User] --> Main["Main.py<br/>Desktop and shortcuts"]
+    Main --> Manager["Core/app_manager.py<br/>Opens selected app"]
+    Manager --> Apps["Apps/<br/>Calculator · Calendar · Clock<br/>Notes · File Manager · Settings"]
+    Apps --> Window["Core/window_manager.py<br/>Shared app window"]
+    Window --> Navigation["Core/navigation.py<br/>Home action"]
+    Apps --> Stores["Core/notes_store.py<br/>Core/settings_store.py"]
+    Stores --> Paths["Core/app_paths.py"]
+    Paths --> SourceData["Data/<br/>Source run"]
+    Paths --> UserData["%APPDATA%<br/>Packaged Windows app"]
+    Main --> Theme["theme.py<br/>Colors, fonts, ttk styles"]
+    Window --> Theme
+    Theme --> Fonts["Assets/Fonts/<br/>Fraunces · DM Sans"]
+
+    classDef shell fill:#E8E0D0,stroke:#3D5142,color:#242D27
+    classDef apps fill:#F2EBDD,stroke:#B74E35,color:#242D27
+    classDef data fill:#303B34,stroke:#D98967,color:#F2EBDD
+    class Main,Manager,Window,Navigation,Theme shell
+    class Apps,Fonts apps
+    class Stores,Paths,SourceData,UserData data
+```
+
 ## Requirements
 
 - Windows is the supported and tested desktop environment.
@@ -83,3 +108,35 @@ The build output is `dist\PythonDesktopInterface\PythonDesktopInterface.exe`. Ke
 ## Appearance and fonts
 
 Colors, typography, spacing, and ttk styles are centralized in `theme.py`. The bundled font files and their SIL Open Font License texts are in `Assets/Fonts/`.
+
+The two palettes share the same five roles; the diagrams use the actual theme colors:
+
+```mermaid
+flowchart LR
+    subgraph Paper["Paper theme"]
+        direction LR
+        paper["Paper<br/>#F2EBDD"]
+        panel["Panel<br/>#E8E0D0"]
+        ink["Ink<br/>#242D27"]
+        forest["Forest<br/>#3D5142"]
+        accent["Accent<br/>#B74E35"]
+    end
+    subgraph Night["Night theme"]
+        direction LR
+        nightPaper["Paper<br/>#202823"]
+        nightPanel["Panel<br/>#303B34"]
+        nightInk["Ink<br/>#F2EBDD"]
+        nightForest["Forest<br/>#405949"]
+        nightAccent["Accent<br/>#D98967"]
+    end
+    style paper fill:#F2EBDD,color:#242D27,stroke:#B74E35
+    style panel fill:#E8E0D0,color:#242D27,stroke:#3D5142
+    style ink fill:#242D27,color:#F2EBDD,stroke:#B74E35
+    style forest fill:#3D5142,color:#F2EBDD,stroke:#242D27
+    style accent fill:#B74E35,color:#F2EBDD,stroke:#242D27
+    style nightPaper fill:#202823,color:#F2EBDD,stroke:#D98967
+    style nightPanel fill:#303B34,color:#F2EBDD,stroke:#D98967
+    style nightInk fill:#F2EBDD,color:#242D27,stroke:#405949
+    style nightForest fill:#405949,color:#F2EBDD,stroke:#D98967
+    style nightAccent fill:#D98967,color:#202823,stroke:#F2EBDD
+```
