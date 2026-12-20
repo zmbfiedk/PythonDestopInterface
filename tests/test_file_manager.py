@@ -25,7 +25,18 @@ class FileManagerTests(unittest.TestCase):
 
         self.assertEqual(
             {entry.app_name for entry in entries},
-            {"Calculator", "Calendar", "Clock", "File Manager", "Notes", "Settings"},
+            {
+                "Calculator",
+                "Calendar",
+                "Clock",
+                "File Manager",
+                "Games",
+                "Notes",
+                "Pong",
+                "Settings",
+                "Snake",
+                "Car Game",
+            },
         )
         self.assertTrue(all(entry.kind == "Application" for entry in entries))
 

@@ -23,6 +23,7 @@ APPS = (
     ("Notes", "Thoughts worth keeping."),
     ("File Manager", "Find what is on disk."),
     ("Settings", "Set your defaults."),
+    ("Games", "A little play between tasks."),
 )
 
 
@@ -333,7 +334,7 @@ def create_main_window() -> tk.Tk:
     )
     tk.Label(
         rail,
-        text="Six useful tools,\nready when you are.",
+        text="Seven useful apps,\nready when you are.",
         background=COLORS["forest"],
         foreground=COLORS["paper"],
         font=font_spec(families, "text", FONT_SIZES["small"]),
@@ -348,7 +349,7 @@ def create_main_window() -> tk.Tk:
     )
     tk.Label(
         rail,
-        text="TOOLS  /  06",
+        text="APPS  /  07",
         background=COLORS["forest"],
         foreground=COLORS["paper"],
         font=font_spec(families, "mono", FONT_SIZES["tiny"], "bold"),
@@ -391,7 +392,7 @@ def create_main_window() -> tk.Tk:
     ).pack(anchor="w", pady=(SPACING["xs"], 0))
     tk.Label(
         header,
-        text="Six small tools for everyday work.",
+        text="Seven small apps for work and play.",
         background=COLORS["paper"],
         foreground=COLORS["forest"],
         font=font_spec(families, "text", FONT_SIZES["body"]),
@@ -416,7 +417,7 @@ def create_main_window() -> tk.Tk:
     shelf.grid(row=0, column=0, rowspan=2, sticky="nsew")
     shelf.grid_columnconfigure(0, weight=1)
     shelf.grid_columnconfigure(1, weight=1)
-    for row in (1, 2, 3):
+    for row in (1, 2, 3, 4):
         shelf.grid_rowconfigure(row, weight=1, uniform="tool_row")
     tk.Label(
         shelf,

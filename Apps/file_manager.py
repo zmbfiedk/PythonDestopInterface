@@ -34,8 +34,12 @@ VIRTUAL_WORKSPACE: Dict[VirtualPath, Tuple[VirtualEntry, ...]] = {
             "Calendar",
             "Clock",
             "File Manager",
+            "Games",
             "Notes",
+            "Pong",
             "Settings",
+            "Snake",
+            "Car Game",
         )
     ),
     ("Documents",): (

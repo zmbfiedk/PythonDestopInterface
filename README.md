@@ -1,6 +1,6 @@
 # Python Desktop Interface
 
-A small desktop workspace containing everyday utilities in separate windows. The home screen provides a clock and monthly calendar at a glance, with shortcuts to Calculator, Calendar, Clock, Notes, File Manager, and Settings.
+A small desktop workspace containing everyday utilities in separate windows. The home screen provides a clock and monthly calendar at a glance, with shortcuts to Calculator, Calendar, Clock, Notes, File Manager, Settings, and a Games hub.
 
 The interface is built with Python's standard-library Tkinter and themed `ttk` widgets. It uses a paper-and-ink visual style with bundled Fraunces and DM Sans fonts.
 
@@ -10,7 +10,7 @@ The interface is built with Python's standard-library Tkinter and themed `ttk` w
 flowchart LR
     User[User] --> Main["Main.py<br/>Desktop and shortcuts"]
     Main --> Manager["Core/app_manager.py<br/>Opens selected app"]
-    Manager --> Apps["Apps/<br/>Calculator · Calendar · Clock<br/>Notes · File Manager · Settings"]
+    Manager --> Apps["Apps/<br/>Calculator · Calendar · Clock<br/>Notes · File Manager · Settings · Games"]
     Apps --> Window["Core/window_manager.py<br/>Shared app window"]
     Window --> Navigation["Core/navigation.py<br/>Home action"]
     Apps --> Stores["Core/notes_store.py<br/>Core/settings_store.py"]
@@ -67,13 +67,14 @@ py -3.15 -m unittest discover -v
 - **Notes** — create, edit, save, and delete notes stored as JSON.
 - **File Manager** — browse a built-in sample workspace and launch the other desktop apps from its Applications folder. It does not scan or open files on the computer.
 - **Settings** — choose the Paper or Night theme, clock format, seconds visibility, and calendar week start.
+- **Games** — play Snake with the arrow keys, Pong with W/S, or steer the car game with the left/right arrows. Use Home to return to the hub; game timers and key bindings are cleared when a game window closes.
 
 ## Project layout
 
 ```text
 Main.py                    Desktop launcher and home screen
 theme.py                   Shared colors, fonts, spacing, and ttk styles
-Apps/                      Calculator, Calendar, Clock, Notes, Settings, File Manager
+Apps/                      Calculator, Calendar, Clock, Notes, Settings, File Manager, Games
 Core/                      App windows, navigation, settings/notes storage, app paths
 Assets/Fonts/              Bundled Fraunces and DM Sans fonts and OFL licenses
 Data/                      Source-run Notes.json and Settings.json

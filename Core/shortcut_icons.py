@@ -50,6 +50,12 @@ def draw_shortcut_icon(canvas: tk.Canvas, app_name: str, color: str) -> None:
             canvas.create_line(x1, y1, x2, y2, fill=ink, width=3)
         canvas.create_oval(14, 11, 40, 37, outline=ink, width=2)
         canvas.create_oval(22, 19, 32, 29, outline=color, width=2)
+    elif app_name in ("Games", "Snake", "Pong", "Car Game"):
+        canvas.create_oval(7, 12, 47, 39, outline=ink, width=2)
+        canvas.create_line(16, 25, 25, 25, fill=color, width=3)
+        canvas.create_line(20, 20, 20, 30, fill=color, width=3)
+        canvas.create_oval(32, 20, 36, 24, fill=ink, outline=ink)
+        canvas.create_oval(38, 27, 42, 31, fill=color, outline=color)
     else:
         canvas.create_polygon(
             6, 13, 21, 13, 25, 18, 48, 18, 48, 43, 6, 43,

@@ -1,6 +1,6 @@
 import tkinter as tk
 
-from Apps import calculator, calendar, clock, file_manager, notes, settings
+from Apps import calculator, calendar, clock, file_manager, games, notes, settings
 
 
 APP_LAUNCHERS = {
@@ -10,6 +10,10 @@ APP_LAUNCHERS = {
     "Notes": notes.open_app,
     "Settings": settings.open_app,
     "File Manager": file_manager.open_app,
+    "Games": games.open_app,
+    "Snake": games.open_snake,
+    "Pong": games.open_pong,
+    "Car Game": games.open_car_game,
 }
 
 
