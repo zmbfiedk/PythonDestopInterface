@@ -1,36 +1,85 @@
-# PythonDestopInterface
+# Python Desktop Interface
 
-## GUI framework decision
+A small desktop workspace containing everyday utilities in separate windows. The home screen provides a clock and monthly calendar at a glance, with shortcuts to Calculator, Calendar, Clock, Notes, File Manager, and Settings.
 
-**Decision: use Tkinter.** The planned applications are lightweight desktop utilities, so Tkinter's Python-standard-library availability and built-in widgets are a better fit than adding the PySide dependency.
+The interface is built with Python's standard-library Tkinter and themed `ttk` widgets. It uses a paper-and-ink visual style with bundled Fraunces and DM Sans fonts.
 
-Tkinter supports the planned interface:
+## Requirements
 
-- `Tk` provides the main application window; `Toplevel` supports separate app windows.
-- `ttk` provides layout containers, buttons, labels, inputs, and `Treeview` for the file manager.
-- `Text` supports notes, while a calendar view can be composed from standard frame and button widgets.
-- Standard dialogs support file selection and settings interactions.
+- Windows is the supported and tested desktop environment.
+- Python 3.15 with Tkinter. The project was tested with Python 3.15.3 and Tk 9.0.
+- No third-party packages are needed to run from source. PyInstaller is only needed to create the Windows executable.
 
-**Validation:** The Tkinter interface has been exercised with runtime smoke tests using the configured Python environment.
-
-## Running the application
-
-Run `python Main.py` (or `py Main.py` on Windows) to open the resizable desktop home screen. Select a shortcut to open its app window; use Home or close that window to return. The calculator supports basic arithmetic, Calendar and Clock are interactive, Notes loads, saves, and deletes notes in `Data/Notes.json`, and File Manager browses a sample workspace and opens built-in apps without accessing local files. Settings saves clock, calendar, and appearance preferences to `Data/Settings.json`.
-
-## Building for Windows
-
-Python 3.15 with Tkinter is the tested runtime. From the project directory, install the pinned build tool and create the windowed, one-folder executable:
+When installing Python on Windows, include Tcl/Tk (the Python installer normally enables it). Check that Tkinter is available with:
 
 ```powershell
-py -3.15 -m pip install -r requirements-build.txt
-py -3.15 -m PyInstaller --clean --noconfirm PythonDesktopInterface.spec
+py -3.15 -c "import tkinter; print(tkinter.TkVersion)"
 ```
 
-Run `dist\PythonDesktopInterface\PythonDesktopInterface.exe`. Keep the full `dist\PythonDesktopInterface` folder together when moving or distributing the app; the bundled fonts and runtime files are stored alongside the executable. The packaged app saves notes and preferences in `%APPDATA%\PythonDesktopInterface`, separate from the source `Data` directory.
+## Run from source
 
-## Appearance
+1. Download or clone this repository and open a terminal in the project directory.
+2. Start the desktop:
 
-The interface uses Tkinter with a shared paper-and-ink theme. Adjust colors, typography, and spacing in `theme.py`; bundled Fraunces and DM Sans fonts are in `Assets/Fonts` with their SIL Open Font License files.
+   ```powershell
+   py -3.15 Main.py
+   ```
 
-The Settings app saves either the Paper or Night color theme alongside clock and calendar preferences. Restart the desktop after changing themes to apply the new palette.
+   If your Python 3.15 executable is not registered with the Windows `py` launcher, replace `py -3.15` with the path to that Python executable.
+3. Select an app shortcut on the home screen. Use **Home** in an app window, or close the window, to return to the desktop.
 
+No runtime `pip install` step is required. To run the test suite:
+
+```powershell
+py -3.15 -m unittest discover -v
+```
+
+## Applications
+
+- **Calculator** — basic decimal arithmetic with addition, subtraction, multiplication, and division.
+- **Calendar** — browse months and highlight today. Choose Monday or Sunday as the first weekday in Settings.
+- **Clock** — shows local time and date, with 12- or 24-hour formatting and an optional seconds display.
+- **Notes** — create, edit, save, and delete notes stored as JSON.
+- **File Manager** — browse a built-in sample workspace and launch the other desktop apps from its Applications folder. It does not scan or open files on the computer.
+- **Settings** — choose the Paper or Night theme, clock format, seconds visibility, and calendar week start.
+
+## Project layout
+
+```text
+Main.py                    Desktop launcher and home screen
+theme.py                   Shared colors, fonts, spacing, and ttk styles
+Apps/                      Calculator, Calendar, Clock, Notes, Settings, File Manager
+Core/                      App windows, navigation, settings/notes storage, app paths
+Assets/Fonts/              Bundled Fraunces and DM Sans fonts and OFL licenses
+Data/                      Source-run Notes.json and Settings.json
+tests/                     Unit tests for storage, app paths, and the sample workspace
+PythonDesktopInterface.spec PyInstaller configuration for the Windows build
+requirements-build.txt     Pinned build-only dependency
+```
+
+The launcher is `Main.py`. Each app is implemented under `Apps/`; shared window chrome, navigation, app launching, and persistence helpers are in `Core/`. Edit `theme.py` to adjust the visual tokens used across screens.
+
+## Build the Windows application
+
+Create the one-folder executable using Python 3.15. The virtual environment keeps build packages separate from the system Python installation:
+
+```powershell
+py -3.15 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-build.txt
+.\.venv\Scripts\python.exe -m PyInstaller --clean --noconfirm PythonDesktopInterface.spec
+```
+
+The build output is `dist\PythonDesktopInterface\PythonDesktopInterface.exe`. Keep the entire `dist\PythonDesktopInterface` folder together when moving or distributing the app; the folder contains the bundled Python/Tk runtime and fonts. To distribute it as an archive, zip that folder as a whole.
+
+## Data and limitations
+
+- When running from source, notes and preferences are stored in `Data/Notes.json` and `Data/Settings.json`.
+- The packaged Windows app stores them in `%APPDATA%\PythonDesktopInterface`, so it does not need write access to its installation folder.
+- Changing the color theme takes effect after restarting the desktop. Clock and calendar preferences apply when those app windows are reopened.
+- The File Manager is intentionally a demo browser: its folders and files are sample entries held in memory, not real disk files.
+- The Calendar displays dates only; it does not manage appointments. The Calculator is a basic four-operation calculator, not a scientific calculator.
+- The Windows executable is a folder-based build, not an installer. There is no automatic updater or cloud synchronization.
+
+## Appearance and fonts
+
+Colors, typography, spacing, and ttk styles are centralized in `theme.py`. The bundled font files and their SIL Open Font License texts are in `Assets/Fonts/`.
